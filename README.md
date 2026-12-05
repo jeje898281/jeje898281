@@ -2,36 +2,48 @@
 
 **English** · [中文](#中文)
 
-Backend engineer working with Node.js and PostgreSQL, currently on a SaaS for clinics. The side projects here are mostly about self-hosting, local LLMs and real-time tools.
+Working on local inference, real-time stream processing and self-hosted services. The projects below come out of that work. They are free to use, and issues, pull requests and email are all welcome.
 
-**Things I've built**
+**Areas of focus**
 
-- [CommuCloud](https://github.com/jeje898281/commucloud) — runs a condominium owners' meeting: QR check-in, QR ballots, and a live count of whether the meeting has reached quorum by headcount and by floor area. Express, PostgreSQL, Redis, React.
-- [StreamGloss](https://github.com/jeje898281/StreamGloss) — live Traditional Chinese subtitles for English streams, running entirely on my own machine with Whisper and a local LLM. Python, faster-whisper, Ollama.
-- [PTT Danmaku](https://github.com/jeje898281/ptt-danmaku) — scrolls new comments from PTT threads across the screen while you watch a stream, using the same long-polling feed as PTT's web client, with no login. Electron, macOS and Windows builds.
+- **Local inference**: running speech and language models on consumer hardware, and degrading between local, cloud and rule-based paths.
+- **Low-latency streams**: processing audio, text and event streams in real time, trading completeness for latency.
+- **Self-hosting**: running personal services in containers, including backup, restore and upgrades.
 
-**Other experiments**
+**Featured**
 
-- A spaced-repetition vocabulary app that imports Anki decks and runs as a PWA on the phone.
-- A LINE group bot that answers questions about a shared trip from a verified itinerary, on Cloudflare Workers.
+- [CommuCloud](https://github.com/jeje898281/commucloud) — On-site check-in and voting for meetings that must reach a quorum by both headcount and weight, such as floor area. Each paper ballot carries a QR code, so scanning it casts the vote, and the same ballot scanned on several devices at once is counted once. Built first for condominium owners' meetings in Taiwan.
+- [StreamGloss](https://github.com/jeje898281/StreamGloss) — Chinese subtitles for English streams, without a second of audio leaving your computer. When translation can't keep up, it drops the stale line instead of drifting further behind the video.
+- [PTT Danmaku](https://github.com/jeje898281/ptt-danmaku) — New PTT comments scrolling over whatever you're watching. It listens to the same live-update feed as PTT's own website, so no account is needed, and clicks pass straight through the overlay.
+
+**Not yet open source**
+
+- Tamori — the app I use to learn Japanese vocabulary, hosted on my own machine. Reviews are scheduled with FSRS, and natural Japanese pronunciation is generated on my Mac, once per word.
+- TripMate — a LINE bot for travelling with friends. If the free cloud model is down it asks a model running on my desktop at home, and if that fails too it answers from the timetable, so the group never gets silence. Each day's route arrives in the chat as a map.
+
+Email: jeje898281@gmail.com
 
 ---
 
 ### 中文
 
-後端工程師，主要使用 Node.js 與 PostgreSQL，目前開發診所用的 SaaS。這裡的個人專案多半和自架服務、本地 LLM、即時處理有關。
+關注本地推論、即時串流處理與自架服務，以下是在這些方向上的實作。專案皆可自由使用，歡迎透過 issue、PR 或 email 交流。
 
-**做過的專案**
+**研究方向**
 
-- [CommuCloud](https://github.com/jeje898281/commucloud) — 社區區分所有權人會議系統：QR Code 報到、QR 選票表決，並依出席戶數與坪數即時顯示是否達到法定門檻。Express、PostgreSQL、Redis、React。
-- [StreamGloss](https://github.com/jeje898281/StreamGloss) — 英文直播的即時繁體中文字幕，以 Whisper 與本地 LLM 全程在自己的電腦上執行。Python、faster-whisper、Ollama。
-- [PTT 彈幕](https://github.com/jeje898281/ptt-danmaku) — 看直播時，把 PTT 文章的新推文以彈幕飄過螢幕，使用與 PTT 網頁版相同的長輪詢機制，不需要登入。Electron，提供 macOS 與 Windows 版本。
+- **本地推論**：在消費級硬體上執行語音與語言模型，以及本地、雲端與規則之間的降級策略。
+- **低延遲串流**：音訊、文字與事件流的即時處理，在完整性與延遲之間取捨。
+- **自架服務**：以容器部署個人服務，涵蓋備份、還原與升級。
 
-**其他實驗**
+**精選專案**
 
-- 依遺忘曲線安排複習的背單字 App，可匯入 Anki 牌組，以 PWA 形式在手機上使用。
-- LINE 群組旅遊助理，依查證過的行程資料回答問題，部署於 Cloudflare Workers。
+- [CommuCloud](https://github.com/jeje898281/commucloud) — 現場會議的報到與表決系統，出席與表決同時以人數和權重（例如坪數）兩項門檻即時計算。紙本選票附 QR Code，掃描即計票，多台裝置同時掃到同一張票也只計一次。第一個應用場景是台灣的社區區分所有權人會議。
+- [StreamGloss](https://github.com/jeje898281/StreamGloss) — 幫英文直播加上中文字幕，聲音一秒都不離開你的電腦。翻譯跟不上的時候，它會丟掉過時的那句，而不是讓字幕越來越落後畫面。
+- [PTT 彈幕](https://github.com/jeje898281/ptt-danmaku) — 讓 PTT 新推文飄過你正在看的畫面。它聽的是 PTT 網頁版自己的即時更新，所以不用登入；滑鼠點擊會直接穿過彈幕層。
 
----
+**尚未開源**
 
-<sub>jeje898281@gmail.com</sub>
+- Tamori — 我自己架來背日文單字的工具。用 FSRS 安排複習，自然的日文發音在我的 Mac 上生成，每個單字只生成一次。
+- TripMate — 和朋友出遊時用的 LINE 群組助理。雲端的免費模型掛了，就改問家裡桌機上的模型；再不行就直接查時刻表回答，群組裡不會冷場。每天的路線也會畫成地圖貼進聊天室。
+
+信箱：jeje898281@gmail.com
